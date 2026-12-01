@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hace tu pedido - Agua Inmaculada</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <!-- ENCABEZADO -->
+    <header class="encabezado" id="inicio">
+
+        <div class="barra-superior">
+        <div class="logo-barra">
+
+    <div class="logo-gota">
+        <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <linearGradient id="gotaAzul" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38a9f5"/>
+                    <stop offset="100%" stop-color="#0754b8"/>
+                </linearGradient>
+            </defs>
+
+            <path
+                d="M50 5 C40 28 15 55 15 77
+                   C15 101 31 115 50 115
+                   C69 115 85 101 85 77
+                   C85 55 60 28 50 5Z"
+                fill="url(#gotaAzul)"
+            />
+
+            <path
+                d="M50 5 C60 28 85 55 85 77"
+                fill="none"
+                stroke="#80c943"
+                stroke-width="7"
+                stroke-linecap="round"
+            />
+
+        </svg>
+    </div>
+
+    <div class="logo-texto">
+        <span>AGUA DE MESA</span>
+        <strong>INMACULADA</strong>
+    </div>
+
+</div>
+
+            <button class="menu-movil" id="menuMovil">☰</button>
+
+
+
+            <button class="boton-carrito" id="abrirCarrito">
+                🛒 Carrito <span id="contadorCarrito">0</span>
+            </button>
+
+        </div>
+
+        <!-- PORTADA -->
+        <section class="portada">
+
+            <div class="portada-contenido">
+                <h4>AGUA DE MESA INMACULADA</h4>
+
+                <h1>La frescura que acompaña tu día</h1>
+
+                <p>
+                    Calidad y confianza para tu hogar y tu familia.
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </header>
+
+    <section class="pagina-pedido">
+
+        <div class="formulario-pedido">
+
+            <h1>💧 ¡Te visitamos!</h1>
+
+            <p class="subtitulo-pedido">
+                En Agua de Mesa Inmaculada queremos acercarte
+                nuestros productos.
+
+                Completá el formulario y nos comunicaremos
+                con vos para coordinar tu pedido.
+            </p>
+
+
+            <form id="formularioPedido">
+
+                <label for="nombre">Nombre</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Ingresá tu nombre"
+                    required
+                >
+
+
+                <label for="apellido">Apellido</label>
+                <input
+                    type="text"
+                    id="apellido"
+                    placeholder="Ingresá tu apellido"
+                    required
+                >
+
+
+                <label for="whatsapp">WhatsApp</label>
+                <input
+                    type="tel"
+                    id="whatsapp"
+                    placeholder="Tu número de contacto"
+                    required
+                >
+
+
+                <label for="barrio">Barrio</label>
+                <input
+                    type="text"
+                    id="barrio"
+                    placeholder="Ingresá tu barrio"
+                    required
+                >
+
+
+                <label for="referencia">Referencia</label>
+                <input
+                    type="text"
+                    id="referencia"
+                    placeholder="Calle, número de casa o ubicación"
+                >
+
+
+                <label for="mensaje">
+                    ¿Qué producto te interesa?
+                </label>
+
+                <textarea
+                    id="mensaje"
+                    rows="4"
+                    placeholder="Contanos qué producto necesitás y qué cantidad..."
+                    required
+                ></textarea>
+
+
+                <button
+                    type="submit"
+                    class="boton-enviar-whatsapp"
+                >
+                    Enviar al WhatsApp
+                </button>
+
+            </form>
+
+
+            <a href="index.html" class="volver-inicio">
+                ← Volver al inicio
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        document
+            .getElementById("formularioPedido")
+            .addEventListener("submit", function(e) {
+
+                e.preventDefault();
+
+                const nombre = document.getElementById("nombre").value.trim();
+
+                const apellido = document.getElementById("apellido").value.trim();
+
+                const whatsapp = document.getElementById("whatsapp").value.trim();
+
+                const barrio = document.getElementById("barrio").value.trim();
+
+                const referencia = document.getElementById("referencia").value.trim();
+
+                const mensaje = document.getElementById("mensaje").value.trim();
+
+
+                const texto =
+
+                    "¡Hola! Quiero hacer un pedido a Agua de Mesa Inmaculada.\n\n" +
+
+                    "DATOS DEL CLIENTE\n" +
+                    "Nombre: " + nombre + "\n" +
+                    "Apellido: " + apellido + "\n" +
+                    "WhatsApp: " + whatsapp + "\n" +
+                    "Barrio: " + barrio + "\n" +
+                    "Referencia: " + (referencia || "No indicada") + "\n\n" +
+
+                    "PRODUCTO DE INTERÉS:\n" +
+                    mensaje;
+
+
+                const numero = "5493827435477";
+
+
+                const enlace =
+                    "https://wa.me/" + numero +
+                    "?text=" + encodeURIComponent(texto);
+
+
+                window.open(enlace, "_blank");
+
+            });
+
+    </script>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie-pagina">
+
+        <div class="pie-marca">
+            <h2>💧 AGUA DE MESA INMACULADA</h2>
+            <p>Aimogasta - La Rioja</p>
+            <p class="direccion-fabrica">
+        📍 Calle Dr. Bellone B° Estación
+        </p>
+
+        </div>
+
+
+        <div class="pie-horarios">
+            <h3>Horario de atención</h3>
+
+            <h3>Lunes a Viernes
+            <p>🕘 09:00hs a 13:00 hs</p>
+            <p>🌙 18:00hs a 22:00 hs</p>
+            </h3>
+        </div>
+
+        <div class="pie-redes">
+            <h3>Seguinos en nuestras redes</h3>
+
+            <!-- Instagram -->
+           <a href="https://www.instagram.com/agua1.inmaculada?srtk=MTl1eTlhN3BsdjcxMw=="
+             target="_blank"
+              style="margin:0 10px; text-decoration:none;">
+
+              <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+             width="40">
+            </a>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Agua de Mesa Inmaculada.
+            Todos los derechos reservados.
+        </div>
+
+    </footer>
+
+
+    <!-- CARRITO -->
+    <div class="fondo-modal" id="fondoModal">
+
+        <div class="modal-carrito">
+
+            <button class="cerrar-modal" id="cerrarCarrito">
+                ×
+            </button>
+
+            <h2>Mi carrito</h2>
+
+            <div id="listaCarrito">
+                <p>Tu carrito está vacío.</p>
+            </div>
+
+            <div class="pie-carrito">
+
+                <p id="totalUnidades">Cantidad de productos: 0</p>
+                <p id="totalPedido" class="total-pedido">Total: $ 0</p>
+
+                <button id="enviarPedido">
+                    Enviar pedido al WhatsApp
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
